@@ -1,0 +1,198 @@
+(function () {
+  const cfg = window.CUTBAY_SITE_CONFIG || {};
+
+  // Hydrate dynamic site links & labels from site-config.js
+  function showToast(msg) {
+    let el = document.querySelector(".toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("visible");
+    window.clearTimeout(el._timer);
+    el._timer = window.setTimeout(() => el.classList.remove("visible"), 3400);
+  }
+
+  document.querySelectorAll("[data-version]").forEach((el) => {
+    if (cfg.version) el.textContent = "v" + cfg.version;
+  });
+
+  document.querySelectorAll("[data-support-email]").forEach((el) => {
+    const email = cfg.supportEmail || "support@cutbay.app";
+    if (el.tagName === "A") el.href = "mailto:" + email;
+    if (el.dataset.fillText !== "false") el.textContent = email;
+  });
+
+  document.querySelectorAll("[data-download-link]").forEach((el) => {
+    if (cfg.downloadURL) el.href = cfg.downloadURL;
+    if (!cfg.downloadLive) {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast(
+          "Notarized DMG (" +
+            (cfg.dmgFilename || "CutBay.dmg") +
+            ") is being finalized. Check back shortly!"
+        );
+      });
+    }
+  });
+
+  document.querySelectorAll("[data-checkout-link]").forEach((el) => {
+    if (cfg.checkoutURL) el.href = cfg.checkoutURL;
+    if (!cfg.checkoutLive) {
+      el.addEventListener("click", (e) => {
+        if (cfg.checkoutURL === "#pricing") return;
+        e.preventDefault();
+        showToast("Creem checkout opens once product review is complete.");
+      });
+    }
+  });
+
+  document.querySelectorAll("[data-affiliate-link]").forEach((el) => {
+    if (cfg.affiliateURL) el.href = cfg.affiliateURL;
+  });
+
+  // Interactive Studio Preview Window
+  const studioWindow = document.getElementById("studio-window");
+  if (studioWindow) {
+    const speakerScene = document.getElementById("speaker-scene");
+    const captionOverlay = document.getElementById("caption-overlay");
+    const lufsLabel = document.getElementById("lufs-label");
+    const lufsFill = document.getElementById("lufs-fill");
+    const hudDuration = document.getElementById("hud-duration");
+    const hudMode = document.getElementById("hud-mode");
+    const waveBars = document.getElementById("waveform-bars");
+
+    const state = {
+      studioMode: true,
+      punchIn: true,
+      voicePolish: true,
+      captions: true,
+      captionStyle: "creator-bold"
+    };
+
+    // Build crisp static waveform preview bars representing speech, silences, and filler cuts
+    if (waveBars) {
+      const pattern = [
+        { h: 24, t: "s" }, { h: 42, t: "s" }, { h: 66, t: "s" }, { h: 52, t: "s" },
+        { h: 14, t: "c" }, { h: 12, t: "c" }, { h: 10, t: "c" },
+        { h: 58, t: "s" }, { h: 82, t: "s" }, { h: 74, t: "s" }, { h: 48, t: "s" },
+        { h: 38, t: "f" }, { h: 44, t: "f" }, { h: 14, t: "c" },
+        { h: 64, t: "s" }, { h: 90, t: "s" }, { h: 70, t: "s" }, { h: 54, t: "s" },
+        { h: 12, t: "c" }, { h: 10, t: "c" }, { h: 13, t: "c" }, { h: 10, t: "c" },
+        { h: 46, t: "s" }, { h: 76, t: "s" }, { h: 86, t: "s" }, { h: 62, t: "s" },
+        { h: 36, t: "f" }, { h: 16, t: "c" },
+        { h: 68, t: "s" }, { h: 84, t: "s" }, { h: 56, t: "s" }, { h: 38, t: "s" },
+        { h: 12, t: "c" }, { h: 60, t: "s" }, { h: 78, t: "s" }, { h: 44, t: "s" }
+      ];
+      pattern.forEach((b) => {
+        const div = document.createElement("div");
+        div.className =
+          "wave-bar" + (b.t === "c" ? " cut" : b.t === "f" ? " filler" : "");
+        div.style.height = b.h + "%";
+        waveBars.appendChild(div);
+      });
+    }
+
+    function renderStudio() {
+      studioWindow.classList.toggle("raw-mode", !state.studioMode);
+      const isActivePunch = state.studioMode && state.punchIn;
+      const isActiveVoice = state.studioMode && state.voicePolish;
+      const isActiveCaptions = state.studioMode && state.captions;
+
+      if (speakerScene) speakerScene.classList.toggle("punched-in", isActivePunch);
+      if (captionOverlay) {
+        captionOverlay.classList.toggle("hidden", !isActiveCaptions);
+        captionOverlay.dataset.style = state.captionStyle;
+      }
+      if (lufsLabel) {
+        lufsLabel.textContent = isActiveVoice ? "-14.0 LUFS" : "-21.8 LUFS (Raw)";
+        lufsLabel.style.color = isActiveVoice ? "var(--emerald)" : "var(--amber)";
+      }
+      if (lufsFill) {
+        lufsFill.classList.toggle("raw", !isActiveVoice);
+      }
+      if (hudDuration) {
+        hudDuration.textContent = state.studioMode
+          ? "09:42 • -32% CUT"
+          : "14:20 • RAW";
+        hudDuration.className = state.studioMode ? "hud-pill emerald" : "hud-pill amber";
+      }
+      if (hudMode) {
+        hudMode.textContent = state.studioMode
+          ? isActivePunch
+            ? "STUDIO • PUNCH-IN 112%"
+            : "STUDIO • 100% FRAME"
+          : "ORIGINAL SOURCE";
+      }
+    }
+
+    studioWindow.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.studioMode = btn.dataset.mode === "studio";
+        studioWindow.querySelectorAll("[data-mode]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderStudio();
+      });
+    });
+
+    studioWindow.querySelectorAll("[data-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.toggle;
+        state[key] = !state[key];
+        if (!state.studioMode && state[key]) {
+          state.studioMode = true;
+          studioWindow.querySelectorAll("[data-mode]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.mode === "studio");
+          });
+        }
+        btn.setAttribute("aria-checked", String(state[key]));
+        renderStudio();
+      });
+    });
+
+    studioWindow.querySelectorAll("[data-caption-style]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.captionStyle = pill.dataset.captionStyle;
+        state.captions = true;
+        state.studioMode = true;
+        const capToggle = studioWindow.querySelector('[data-toggle="captions"]');
+        if (capToggle) capToggle.setAttribute("aria-checked", "true");
+        studioWindow.querySelectorAll("[data-mode]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mode === "studio");
+        });
+        studioWindow.querySelectorAll("[data-caption-style]").forEach((p) => {
+          p.classList.toggle("active", p === pill);
+        });
+        renderStudio();
+      });
+    });
+
+    renderStudio();
+  }
+
+  // Interactive Savings Calculator
+  const monthsSlider = document.getElementById("months-slider");
+  if (monthsSlider) {
+    const monthsLabel = document.getElementById("months-label");
+    const saveGling = document.getElementById("save-gling");
+    const saveDescript = document.getElementById("save-descript");
+    const oneTime = Number(cfg.priceUSD || 39);
+
+    function updateSavings() {
+      const months = Number(monthsSlider.value);
+      const glingCost = months * 15; // Midpoint of Gling $10–$20/mo
+      const descriptCost = months * 35;
+      if (monthsLabel) monthsLabel.textContent = months + " months";
+      if (saveGling) saveGling.textContent = "$" + Math.max(0, glingCost - oneTime);
+      if (saveDescript)
+        saveDescript.textContent = "$" + Math.max(0, descriptCost - oneTime);
+    }
+
+    monthsSlider.addEventListener("input", updateSavings);
+    updateSavings();
+  }
+})();

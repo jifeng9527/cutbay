@@ -1,0 +1,8 @@
+{
+  "version": "1.2.0",
+  "build": "120",
+  "downloadURL": "https://github.com/jifeng9527/cutbay/releases/download/v1.2.0/CutBay-1.2.0-arm64.dmg",
+  "sha256": "47cab0d298bc9cbf6e50803029632c445756757320db9dd3e01bf4786368894d",
+  "releaseNotes": "CutBay v1.2.0: Direct-to-Publish Studio, Creem license lifecycle, and built-in update checker.",
+  "publishedAt": "2026-12-26T13:47:26Z"
+}
