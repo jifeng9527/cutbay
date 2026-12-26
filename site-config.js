@@ -22,5 +22,5 @@ window.CUTBAY_SITE_CONFIG = {
 
   // Set true once checkoutURL points to your live Creem checkout page
   checkoutLive: true,
-  downloadLive: false
+  downloadLive: true
 };
