@@ -1,8 +1,8 @@
 {
-  "version": "1.2.1",
-  "build": "121",
-  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.1/RoughTrim-1.2.1-arm64.dmg",
-  "sha256": "541042b7e0e0bca528da013fdf20a35ec21776181a0af65bb765b199900fbd84",
-  "releaseNotes": "RoughTrim v1.2.1: Native offline Talking-Head Video Studio for Mac.",
-  "publishedAt": "2026-12-29T03:23:04Z"
+  "version": "1.2.2",
+  "build": "122",
+  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.2/RoughTrim-1.2.2-arm64.dmg",
+  "sha256": "b06325fe05989bbe08345512aed808791677ae7d08bb58874b04133434e47ef1",
+  "releaseNotes": "RoughTrim v1.2.2: Safer exports, verified local transcription models, and per-endpoint AI keys in Keychain. Re-enter your AI key after upgrading.",
+  "publishedAt": "2026-12-29T10:57:47Z"
 }

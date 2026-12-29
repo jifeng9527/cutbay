@@ -44,10 +44,10 @@
       <h2>2. Optional Network Requests Made by RoughTrim</h2>
       <p>RoughTrim only connects to the network for the following explicit features:</p>
       <ul>
-        <li><strong>License Activation &amp; Validation (Creem.io):</strong> When you enter a RoughTrim Pro license key, the app communicates with <code>api.creem.io</code> sending your license key and your Mac's local device name to activate, validate, or release an activation seat. If you are offline, previously activated licenses remain usable (fail-open).</li>
+        <li><strong>License Activation &amp; Validation (Creem.io):</strong> When you activate Pro, start the app with Pro enabled or release a seat, the app communicates with <code>api.creem.io</code> sending your license key and, as needed, the activation ID or your Mac's local device name to activate, validate, or release an activation seat. If you are offline, previously activated licenses remain usable (fail-open).</li>
         <li><strong>Whisper Model Downloads:</strong> If you choose to download a local GGML Whisper model inside the Model Manager, the app downloads the model file directly from its public repository to <code>~/Library/Application Support/RoughTrim/Models/</code>.</li>
         <li><strong>Update Checks:</strong> When you click <em>Check for Updates…</em>, RoughTrim fetches a static <code>updates.json</code> manifest containing only public release metadata (version, download URL, checksum, and release notes).</li>
-        <li><strong>Optional AI Copilot (BYOK / Local Ollama):</strong> Only if you explicitly configure an external OpenAI-compatible API endpoint and API key does RoughTrim send transcript text excerpts directly from your Mac to that provider. Using local Ollama sends zero data over the internet.</li>
+        <li><strong>Optional AI Copilot (BYOK / Local Ollama):</strong> Only if you configure an external OpenAI-compatible API endpoint and API key and confirm sending text does RoughTrim send transcript text excerpts directly from your Mac to that provider. Using local Ollama sends zero data over the internet.</li>
       </ul>
 
       <h2>3. Payments &amp; Billing Data</h2>
@@ -57,7 +57,7 @@
 
       <h2>4. Local App Storage &amp; Analytics</h2>
       <p>
-        RoughTrim stores license status, user preferences, referral codes, and recent project paths locally in macOS <code>UserDefaults</code> on your device. The RoughTrim desktop app contains <strong>no third-party advertising SDKs, no behavioral analytics trackers, and no telemetry uploads</strong>.
+        In version 1.2.2, AI API keys are stored in macOS Keychain by provider and endpoint. RoughTrim stores license status, user preferences, referral codes, and recent project paths locally in macOS <code>UserDefaults</code> on your device. The RoughTrim desktop app contains <strong>no third-party advertising SDKs, no behavioral analytics trackers, and no telemetry uploads</strong>.
       </p>
 
       <h2>5. Contact</h2>
@@ -73,7 +73,7 @@
       <span><a href="./privacy.html">Privacy Policy</a> • <a href="./terms.html">Terms &amp; EULA</a> • <a href="./refund.html">Refund Policy</a></span>
     </div>
   </footer>
-  <script src="./site-config.js"></script>
+  <script src="./site-config.js?v=1.2.2"></script>
   <script src="./app.js"></script>
 </body>
 </html>
