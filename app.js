@@ -39,8 +39,73 @@
     }
   });
 
-  document.querySelectorAll("[data-checkout-link]").forEach((el) => {
-    if (cfg.checkoutURL) el.href = cfg.checkoutURL;
+  // Privacy-preserving, in-memory-only attribution allowlist (no cookies, no localStorage).
+  // Only safe campaign/affiliate params are forwarded to Creem checkout; never PII or secrets.
+  const SAFE_ATTRIBUTION_KEYS = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "aff",
+    "affiliate",
+    "via",
+    "creem_ref"
+  ];
+  const LOCAL_FRIEND_CODE_RE = /^(RT|CB)-[A-Z0-9]{6}$/i;
+  const SAFE_VALUE_RE = /^[A-Za-z0-9._-]{1,64}$/;
+
+  function collectSafeAttributionParams() {
+    const out = new URLSearchParams();
+    try {
+      const incoming = new URLSearchParams(window.location.search || "");
+      SAFE_ATTRIBUTION_KEYS.forEach((key) => {
+        const val = (incoming.get(key) || "").trim();
+        if (val && SAFE_VALUE_RE.test(val)) {
+          out.set(key, val);
+        }
+      });
+      // Forward `ref` only when it is NOT a local in-app friend invite code (RT-/CB-XXXXXX).
+      const refVal = (incoming.get("ref") || "").trim();
+      if (refVal && SAFE_VALUE_RE.test(refVal) && !LOCAL_FRIEND_CODE_RE.test(refVal)) {
+        out.set("ref", refVal);
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  function buildCheckoutHref(baseURL, safeParams, placement) {
+    if (!baseURL || baseURL.startsWith("#")) return baseURL;
+    try {
+      const url = new URL(baseURL);
+      if (!url.hostname.toLowerCase().endsWith("creem.io")) return baseURL;
+      safeParams.forEach((val, key) => {
+        if (!url.searchParams.has(key)) {
+          url.searchParams.set(key, val);
+        }
+      });
+      if (placement && !url.searchParams.has("utm_content")) {
+        url.searchParams.set("utm_content", placement);
+      }
+      return url.toString();
+    } catch (_) {
+      return baseURL;
+    }
+  }
+
+  const safeAttribution = collectSafeAttributionParams();
+
+  document.querySelectorAll("[data-checkout-link]").forEach((el, idx) => {
+    if (cfg.checkoutURL) {
+      const placement = el.closest("header")
+        ? "nav_buy"
+        : el.closest(".hero")
+          ? "hero_buy"
+          : el.closest("#pricing")
+            ? "pricing_buy"
+            : "site_buy_" + (idx + 1);
+      el.href = buildCheckoutHref(cfg.checkoutURL, safeAttribution, placement);
+    }
     if (!cfg.checkoutLive) {
       el.addEventListener("click", (e) => {
         if (cfg.checkoutURL === "#pricing") return;
