@@ -1,8 +1,8 @@
 {
-  "version": "1.2.3",
-  "build": "123",
-  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.3/RoughTrim-1.2.3-arm64.dmg",
-  "sha256": "db7d225d6be69501e39f0022db93818a233a9f9c397c79bd710d8ec8e5f74900",
-  "releaseNotes": "RoughTrim v1.2.3: Resumable SHA-256 verified model downloads (HTTP 206), clearer first-run onboarding and invite vs. affiliate links, direct checkout from export paywall, and privacy-safe in-app attribution.",
-  "publishedAt": "2026-12-29T13:07:34Z"
+  "version": "1.2.4",
+  "build": "124",
+  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.4/RoughTrim-1.2.4-arm64.dmg",
+  "sha256": "233bd13654ed743f8090070835f0dcee87417643b41f7b1f6e08f6987bb9c6f6",
+  "releaseNotes": "RoughTrim v1.2.4: New one-click Auto-Cut button (trims silences, fillers, and retakes with single-step Undo), resumable SHA-256 verified model downloads, direct checkout, and safer atomic exports.",
+  "publishedAt": "2026-12-29T15:51:02Z"
 }
