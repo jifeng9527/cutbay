@@ -1,4 +1,4 @@
-/* CutBay Dark-Studio Design System — matches Sources/CutBayApp/Theme/StudioTheme.swift */
+/* RoughTrim Dark-Studio Design System — matches StudioTheme.swift */
 :root {
   --bg-canvas: #0e1015;
   --bg-panel: #151820;
@@ -829,14 +829,14 @@ img {
   background: var(--bg-toolbar);
 }
 
-.compare-table th.col-cutbay,
-.compare-table td.col-cutbay {
+.compare-table th.col-roughtrim,
+.compare-table td.col-roughtrim {
   background: rgba(34, 211, 238, 0.07);
   color: var(--text-primary);
   font-weight: 600;
 }
 
-.compare-table th.col-cutbay {
+.compare-table th.col-roughtrim {
   color: var(--cyan);
 }
 

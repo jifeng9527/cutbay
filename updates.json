@@ -1,8 +1,8 @@
 {
-  "version": "1.2.0",
-  "build": "120",
-  "downloadURL": "https://github.com/jifeng9527/cutbay/releases/download/v1.2.0/CutBay-1.2.0-arm64.dmg",
-  "sha256": "c3e0cb4c100201088a2fce450846e8bae942b9061f216bd855d61ace12f776ff",
-  "releaseNotes": "CutBay v1.2.0: Direct-to-Publish Studio, keyless Creem client license activation, and built-in update checker.",
-  "publishedAt": "2026-12-28T12:37:20Z"
+  "version": "1.2.1",
+  "build": "121",
+  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.1/RoughTrim-1.2.1-arm64.dmg",
+  "sha256": "541042b7e0e0bca528da013fdf20a35ec21776181a0af65bb765b199900fbd84",
+  "releaseNotes": "RoughTrim v1.2.1: Native offline Talking-Head Video Studio for Mac.",
+  "publishedAt": "2026-12-29T03:23:04Z"
 }

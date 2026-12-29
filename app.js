@@ -1,5 +1,5 @@
 (function () {
-  const cfg = window.CUTBAY_SITE_CONFIG || {};
+  const cfg = window.ROUGHTRIM_SITE_CONFIG || {};
 
   // Hydrate dynamic site links & labels from site-config.js
   function showToast(msg) {
@@ -20,7 +20,7 @@
   });
 
   document.querySelectorAll("[data-support-email]").forEach((el) => {
-    const email = cfg.supportEmail || "support@cutbay.app";
+    const email = cfg.supportEmail || "bilibili4569012@gmail.com";
     if (el.tagName === "A") el.href = "mailto:" + email;
     if (el.dataset.fillText !== "false") el.textContent = email;
   });
@@ -32,7 +32,7 @@
         e.preventDefault();
         showToast(
           "Notarized DMG (" +
-            (cfg.dmgFilename || "CutBay.dmg") +
+            (cfg.dmgFilename || "RoughTrim.dmg") +
             ") is being finalized. Check back shortly!"
         );
       });
