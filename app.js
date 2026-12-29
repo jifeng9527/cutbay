@@ -83,9 +83,22 @@
         if (!url.searchParams.has(key)) {
           url.searchParams.set(key, val);
         }
+        // Creem Payment Links consume `metadata[key]` server-side into checkout/order/webhook metadata.
+        const metaKey = "metadata[" + key + "]";
+        if (!url.searchParams.has(metaKey)) {
+          url.searchParams.set(metaKey, val);
+        }
       });
-      if (placement && !url.searchParams.has("utm_content")) {
-        url.searchParams.set("utm_content", placement);
+      if (placement) {
+        if (!url.searchParams.has("utm_content")) {
+          url.searchParams.set("utm_content", placement);
+        }
+        if (!url.searchParams.has("metadata[utm_content]")) {
+          url.searchParams.set("metadata[utm_content]", placement);
+        }
+        if (!url.searchParams.has("metadata[placement]")) {
+          url.searchParams.set("metadata[placement]", placement);
+        }
       }
       return url.toString();
     } catch (_) {
