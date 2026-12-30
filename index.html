@@ -19,6 +19,7 @@
   <meta name="twitter:image" content="https://roughtrim.com/assets/og-card.png" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./demo.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -45,28 +46,22 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
+        <div class="demo-layout">
+        <div class="demo-copy">
         <div class="hero-badge">
           <span class="dot"></span>
           <span>Native macOS 13+ (Apple Silicon) • Local editing • One-Time $39</span>
         </div>
 
-        <h1>
-          Turn raw talking-head footage into
-          <span class="gradient-text">publish-ready video</span>
-          on your Mac.
-        </h1>
-
-        <p class="hero-subtitle">
-          Cut silences, fillers, and bad takes automatically. Add Vision eye-level punch-in zoom,
-          voice leveling targeting <strong>-14 LUFS</strong>, and dynamic burn-in captions — locally on your Mac. Whisper requires a separate model download. Optional cloud AI sends transcript text to your chosen provider.
-        </p>
+        <h1>Cut the pauses. <span class="gradient-text">Keep your flow.</span></h1>
+        <p class="hero-subtitle">Trim silences and filler words on your Mac. Click a word in the transcript to cut it, or click again to bring it back.</p>
 
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="https://github.com/jifeng9527/roughtrim/releases/download/v1.2.4/RoughTrim-1.2.4-arm64.dmg" data-download-link>
             Download Free for macOS — 6.1 MB
           </a>
           <a class="btn btn-secondary btn-lg" href="#pricing" data-checkout-link>
-            Buy RoughTrim Pro — $39 One-Time
+            Buy Pro — $39
           </a>
         </div>
 
@@ -74,6 +69,22 @@
           3 full-length watermark-free exports included • Source files up to 2 min free forever • <span data-version>v1.2.4</span>
         </p>
 
+        </div>
+        <figure class="demo-film" id="demo">
+          <video controls playsinline preload="none" width="1920" height="1080"
+                 aria-label="RoughTrim demo: hear the original pause and the automatic cut"
+                 poster="./assets/demo.jpg">
+            <source src="./assets/demo.mp4" type="video/mp4" />
+            <track kind="captions" src="./assets/demo-en.vtt" srclang="en" label="English" />
+            <a href="./assets/demo.mp4">Watch the RoughTrim demo</a>
+          </video>
+          <figcaption><span>Before &amp; after · 24 sec</span>
+            <a href="https://www.youtube.com/watch?v=zf3Al4fkaP4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </figcaption>
+        </figure>
+        </div>
+        <details class="demo-sandbox">
+          <summary>Try the interactive studio preview</summary>
         <!-- Interactive macOS Studio Preview Window -->
         <div class="studio-window" id="studio-window" aria-label="Interactive RoughTrim Studio Preview">
           <div class="studio-titlebar">
@@ -184,6 +195,8 @@
             </aside>
           </div>
         </div>
+        </details>
+        <p class="demo-notice">Whisper requires a separate model download. Optional cloud AI sends transcript text to your chosen provider.</p>
       </div>
     </section>
 
