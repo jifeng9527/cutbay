@@ -110,13 +110,13 @@
 
   document.querySelectorAll("[data-checkout-link]").forEach((el, idx) => {
     if (cfg.checkoutURL) {
-      const placement = el.closest("header")
+      const placement = el.dataset.placement || (el.closest("header")
         ? "nav_buy"
         : el.closest(".hero")
           ? "hero_buy"
           : el.closest("#pricing")
             ? "pricing_buy"
-            : "site_buy_" + (idx + 1);
+            : "site_buy_" + (idx + 1));
       el.href = buildCheckoutHref(cfg.checkoutURL, safeAttribution, placement);
     }
     if (!cfg.checkoutLive) {
