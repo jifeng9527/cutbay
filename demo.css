@@ -44,3 +44,26 @@
   .demo-film figcaption { font-size: 12px; }
   .demo-sandbox { margin-top: 16px; }
 }
+#listen {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1.4fr;
+  gap: 24px;
+  align-items: center;
+  text-align: left;
+  margin-top: 32px;
+  padding: 22px 26px;
+  border: 1px solid #234253;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #102234, #0c1c20);
+  font-size: 15px;
+  scroll-margin-top: 90px;
+}
+#listen h2 { font-size: 22px; margin: 0 0 4px; }
+#listen a { color: var(--cyan); font-size: 13px; }
+#listen a:hover { text-decoration: underline; }
+#listen span { color: var(--emerald); margin-left: 6px; }
+#listen audio { display: block; width: 100%; height: 40px; margin-top: 9px; color-scheme: dark; }
+#listen > div { min-width: 0; }
+@media (max-width: 900px) {
+  #listen { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+}
