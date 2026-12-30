@@ -1,0 +1,26 @@
+.guide {max-width:1100px;margin:auto;padding:0 5% 52px;color:var(--text-primary)}
+.guide header,.guide nav,.guide footer,.listen,.actions {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.guide header {padding:22px 0;border-bottom:1px solid var(--border-strong)}
+.guide a:not(.btn,.brand){color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.intro {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px;padding:64px 0 46px}
+.intro>* {min-width:0}
+.guide h1 {font-size:clamp(36px,4vw,56px);line-height:1.06;letter-spacing:-.045em;margin:16px 0}
+.guide h2 {font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.2;margin:0 0 24px}
+.guide p,.guide dd {color:#bdc6d5;line-height:1.65;font-size:17px}
+.guide small {color:var(--emerald);font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.guide video {width:100%;height:auto;display:block;border-radius:16px;box-shadow:var(--shadow-studio)}
+.guide figure {margin:0}
+.guide figcaption {margin-top:12px;color:#abb8cb;font-size:14px}
+.guide .actions {justify-content:flex-start;gap:12px;margin-top:24px}
+.guide section {padding:36px 0;border-top:1px solid var(--border-strong)}
+.listen {gap:24px;background:linear-gradient(120deg,#122635,#102022);border-radius:18px;padding:24px;margin-bottom:38px}
+.listen label {flex:1;min-width:min(100%,280px);font-size:18px;font-weight:600}
+.listen span {color:var(--emerald)}
+.listen audio {width:100%;display:block;margin-top:14px;height:42px}
+.guide dl {margin:0}
+.guide dl div {display:grid;grid-template-columns:1fr 2.5fr;gap:18px;padding:19px 0;border-top:1px solid var(--border-hairline)}
+.guide dt {font-size:19px;font-weight:650}
+.guide dd {margin:0}
+.guide footer {padding:24px 0;font-size:14px}
+.guide nav {justify-content:flex-start;margin-top:20px}
+@media(max-width:780px){.intro,.guide dl div{grid-template-columns:1fr}.intro{padding:32px 0}.guide dl div{gap:6px}.guide header{gap:8px}.guide .btn{font-size:14px;padding:12px}.listen{padding:16px}}
