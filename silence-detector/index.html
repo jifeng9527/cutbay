@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Free Video & Audio Silence Detector | RoughTrim</title>
+<meta name="description" content="Find quiet pauses in video or audio, see how much time you could trim and hear a before-and-after preview. Free in your browser. No file uploads.">
+<link rel="canonical" href="https://roughtrim.com/silence-detector/">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tool.css">
+<script defer src="../site-config.js"></script>
+<script defer src="tool.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="../assets/app-icon.png" alt="">RoughTrim</a><a href="/">Explore the Mac app ↗</a></header>
+<main>
+<div class="intro"><div class="tag">FREE SILENCE DETECTOR</div>
+<h1>How much could you <em>trim?</em></h1>
+<p>Find pauses in your recording and hear the difference before you edit.</p></div>
+<input type="file" id="file" accept="video/*,audio/*,.m4a,.mov,.wav" hidden>
+<section id="drop" aria-label="Choose a recording">
+<canvas id="art" width="960" height="120" aria-hidden="true"></canvas>
+<h2>Drop a video or audio file here</h2>
+<p>MP4, MOV, MP3, M4A or WAV · Up to 200 MB and 20 minutes</p>
+<div class="actions"><button class="bright choose">Choose file</button><button id="demo">▷ &nbsp; Try a sample</button></div>
+</section>
+<p id="status" role="status"></p>
+<section id="result" hidden>
+<div class="row"><strong id="name"></strong><button id="clear">Clear file</button></div>
+<div class="numbers"><div>Original<b id="duration"></b></div><div>Pauses<b id="count"></b></div><div>Could trim<b id="saving"></b></div><div>After cuts<b id="after"></b></div></div>
+<canvas id="graph" height="220" width="1600" aria-label="Audio waveform with suggested cuts highlighted"></canvas>
+<div class="row small"><span>0:00</span><span class="pink">▰ Suggested cuts</span><span id="end"></span></div>
+<div class="controls">
+<label>Minimum pause <output id="ms" for="pause"></output><input type="range" id="pause" min="250" max="2000" step="50" value="600"></label>
+<label>Quiet below <output id="db" for="level"></output><input type="range" id="level" min="-65" max="-15" step="1" value="-38"></label>
+</div>
+<p id="note" role="status"></p>
+<div class="row"><h2>Listen to a cut</h2><select id="cuts" aria-label="Choose pause"></select></div>
+<div class="actions"><button id="before">▷ Original</button><button id="trimmed" class="bright">▷ After cut</button><button id="stop" disabled>Stop</button></div>
+<p class="small" id="listening" role="status"></p>
+</section>
+<p class="privacy">✓ &nbsp; Your file stays in this browser. No upload or sign-in.</p>
+<aside><div><h2>Ready to edit the full recording?</h2><p>Open your original file in RoughTrim to review cuts and export video, subtitles or an editable timeline.</p></div>
+<div><a id="download" class="btn btn-primary" href="/">Get RoughTrim for Mac ↓</a><p class="small">Apple silicon · macOS 13+</p></div></aside>
+<details><summary>How are pauses measured?</summary><p>We measure audio levels in 20 ms windows. A pause must stay below the threshold for the minimum time. We leave 100 ms on each side to protect word endings. The preview plays audio around one cut. The Mac app analyzes the original again, so its edits can differ.</p></details>
+<details><summary>What if the detector misses a pause?</summary><p>For background noise, move the threshold toward −15 dB. For quiet voices, move it toward −65 dB. Music can hide pauses. Listen before editing, since quiet speech may also be flagged.</p></details>
+<details><summary>Which files work?</summary><p>Codec support depends on your browser. Try H.264 MP4 with AAC audio or a WAV file. For longer recordings, multitrack files or unsupported formats, use the Mac app. Clear the file or close this tab to discard the analysis.</p></details>
+</main>
+<footer><a href="/">RoughTrim for Mac</a><a href="../privacy.html">Privacy</a></footer>
+</body></html>
