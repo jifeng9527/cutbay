@@ -1,8 +1,8 @@
 {
-  "version": "1.3.0",
-  "build": "130",
-  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.3.0/RoughTrim-1.3.0-arm64.dmg",
-  "sha256": "04949e1d1ea57d5fe7d2c2cc9591fb9471fc8c6c0540b1e1217b8554bbc8b140",
-  "releaseNotes": "RoughTrim v1.3.0: Major stability, performance, and quality hardening. Nyquist-safe DSP for 16kHz audio, digital-silence noise profiling fix, odd-dimension & HDR Rec.709 video exports, mirrored orientation fix, short filler preservation, bidi-aware RTL/Indic/CJK captions, 10x faster long-video Whisper chunking with multilingual guard, non-blocking Keychain licensing, smooth 25Hz PlaybackClock UI, and independent audio export toggles.",
-  "publishedAt": "2026-12-31T03:25:07Z"
+  "version": "1.4.0",
+  "build": "140",
+  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.4.0/RoughTrim-1.4.0-arm64.dmg",
+  "sha256": "c1b62780363d0a5af66aa9b19a89fe9434763d6e511f4a19ce9605f6a0b14a06",
+  "releaseNotes": "RoughTrim v1.4.0: Final pre-expiry hardening release. Offline-safe Pro receipt fallback, alignment-safe audio decoding & delayed-audio PTS sync, sample-and-hold VFR->CFR conversion, 2-hour low-memory export (autoreleasepool), disk-space & 4GB WAV guards, sample-rate-resampled & mono-Right safe denoising, multi-channel LiveAudioTap, Whisper anti-hallucination flags (-mc 0 -nth 0.6 -et 2.4) & loop collapse, CJK-safe bad-take detection, pixel-accurate mixed RTL+LTR bidi caption pills with 9:16 portrait safe margins, unsaved dirty-state guard & media relinking, complete slider/waveform/AI undo-redo, instant Audio FX bypass (M), WYSIWYG caption preview, and 13-inch MacBook Air layout polish.",
+  "publishedAt": "2026-12-31T03:55:21Z"
 }

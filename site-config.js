@@ -3,13 +3,13 @@
  * Update URLs here once your Cloudflare R2 / GitHub Releases & Creem.io product are live.
  */
 window.ROUGHTRIM_SITE_CONFIG = {
-  version: "1.3.0",
-  dmgFilename: "RoughTrim-1.3.0-arm64.dmg",
-  dmgSizeLabel: "5.9 MB",
+  version: "1.4.0",
+  dmgFilename: "RoughTrim-1.4.0-arm64.dmg",
+  dmgSizeLabel: "6.0 MB",
   priceUSD: 39,
 
   // Hosted notarized DMG URL (GitHub Releases)
-  downloadURL: "https://github.com/jifeng9527/roughtrim/releases/download/v1.3.0/RoughTrim-1.3.0-arm64.dmg",
+  downloadURL: "https://github.com/jifeng9527/roughtrim/releases/download/v1.4.0/RoughTrim-1.4.0-arm64.dmg",
 
   // Live Creem.io Checkout URL
   checkoutURL: "https://www.creem.io/product/prod_1boXsB4maID0vbUji4Q1Rn",
