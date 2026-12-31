@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "build": "101",
+  "downloadURL": "https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg",
+  "sha256": "891affa5a82025b5c4208f72dc64353dc9c96ec7b62903c97659c33695cc31d1",
+  "releaseNotes": "CourseTrim v1.0.0: Offline Mac batch course cleaner & LMS/ADA QA workstation. Unlimited free Course QA audits (resolution, VFR, stereo balance, noise floor, clipping, black frames), uniform STFT denoise & loudness mastering, intro/outro stitching, local Whisper SRT/WebVTT/TXT captions, and printable HTML/Markdown quality reports.",
+  "publishedAt": "2026-12-31T09:12:11Z"
+}
