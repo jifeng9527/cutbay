@@ -1,8 +1,8 @@
 {
-  "version": "1.2.5",
-  "build": "125",
-  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.5/RoughTrim-1.2.5-arm64.dmg",
-  "sha256": "385d405270b229b3677f801a6c11d3b500d898f1567872847fe31b42f3e81564",
-  "releaseNotes": "RoughTrim v1.2.5: Real-time STFT background noise removal with live preview, adaptive room noise-floor detection, zero-latency export mastering, improved Whisper timestamps with overlap caption/SRT word preservation, crisp 9:16 portrait captions, expanded multilingual support (including Bengali), and Finder Open With support.",
-  "publishedAt": "2026-12-31T02:34:47Z"
+  "version": "1.3.0",
+  "build": "130",
+  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.3.0/RoughTrim-1.3.0-arm64.dmg",
+  "sha256": "04949e1d1ea57d5fe7d2c2cc9591fb9471fc8c6c0540b1e1217b8554bbc8b140",
+  "releaseNotes": "RoughTrim v1.3.0: Major stability, performance, and quality hardening. Nyquist-safe DSP for 16kHz audio, digital-silence noise profiling fix, odd-dimension & HDR Rec.709 video exports, mirrored orientation fix, short filler preservation, bidi-aware RTL/Indic/CJK captions, 10x faster long-video Whisper chunking with multilingual guard, non-blocking Keychain licensing, smooth 25Hz PlaybackClock UI, and independent audio export toggles.",
+  "publishedAt": "2026-12-31T03:25:07Z"
 }
