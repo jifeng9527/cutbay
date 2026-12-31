@@ -1,8 +1,8 @@
 {
-  "version": "1.2.4",
-  "build": "124",
-  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.4/RoughTrim-1.2.4-arm64.dmg",
-  "sha256": "233bd13654ed743f8090070835f0dcee87417643b41f7b1f6e08f6987bb9c6f6",
-  "releaseNotes": "RoughTrim v1.2.4: New one-click Auto-Cut button (trims silences, fillers, and retakes with single-step Undo), resumable SHA-256 verified model downloads, direct checkout, and safer atomic exports.",
-  "publishedAt": "2026-12-29T15:51:02Z"
+  "version": "1.2.5",
+  "build": "125",
+  "downloadURL": "https://github.com/jifeng9527/roughtrim/releases/download/v1.2.5/RoughTrim-1.2.5-arm64.dmg",
+  "sha256": "385d405270b229b3677f801a6c11d3b500d898f1567872847fe31b42f3e81564",
+  "releaseNotes": "RoughTrim v1.2.5: Real-time STFT background noise removal with live preview, adaptive room noise-floor detection, zero-latency export mastering, improved Whisper timestamps with overlap caption/SRT word preservation, crisp 9:16 portrait captions, expanded multilingual support (including Bengali), and Finder Open With support.",
+  "publishedAt": "2026-12-31T02:34:47Z"
 }
