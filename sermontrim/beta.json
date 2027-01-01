@@ -1,0 +1,10 @@
+{
+  "version": "1.0.1",
+  "build": "102",
+  "channel": "beta",
+  "notarized": false,
+  "downloadURL": "https://github.com/jifeng9527/sermontrim/releases/download/v1.0.1-beta.1/SermonTrim-1.0.1-beta.1-arm64.dmg",
+  "sha256": "01a577c2bc1076621c35f7e36309c5b6fe0c3b3f469a720b18be5b184db594d4",
+  "releaseNotes": "Developer ID signed beta. Not notarized by Apple. macOS may block launch. Test before purchase.",
+  "publishedAt": "2027-01-01T01:53:45Z"
+}
