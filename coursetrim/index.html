@@ -168,7 +168,7 @@ footer p{font-size:14px}
       <a class="btn btn-primary" href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg">Download CourseTrim v1.0.0</a>
       <a class="btn btn-secondary" href="#checker">Try Free Browser SRT/VTT Checker ↓</a>
     </div>
-    <p class="cta-meta">5.0 MB DMG · Signed with Developer ID &amp; Apple Notarized (build 101) · <a href="#verify">Verify SHA-256</a></p>
+    <p class="cta-meta">5.2 MB DMG · Signed with Developer ID &amp; Apple Notarized (build 103) · <a href="#verify">Verify SHA-256</a></p>
     <div class="trust">
       <span>Unlimited Free QA Audits</span>
       <span>3 Free Lesson Exports</span>
@@ -178,7 +178,7 @@ footer p{font-size:14px}
     <div class="preview-frame">
       <img src="./preview.png" alt="CourseTrim Mac app showing a multi-module course QA audit with pass/warning/fail badges, audio mastering toggles, Whisper caption language selector, and intro/outro bumper settings" width="1600" height="1100">
     </div>
-    <p class="preview-cap">Real screenshot of CourseTrim v1.0.0 (build 101) auditing a multi-module course locally on Apple Silicon.</p>
+    <p class="preview-cap">Real screenshot of CourseTrim v1.0.0 (build 103) auditing a multi-module course locally on Apple Silicon.</p>
   </section>
 
   <section class="band" id="features">
@@ -276,22 +276,22 @@ footer p{font-size:14px}
 
   <section class="band" id="verify">
     <span class="k">Release Verification</span>
-    <h2>Verify CourseTrim v1.0.0 (build 101)</h2>
+    <h2>Verify CourseTrim v1.0.0 (build 103)</h2>
     <div class="checksum">
-      <p><strong>Asset:</strong> <code>CourseTrim-1.0.0-arm64.dmg</code> (Apple Silicon <code>arm64</code>, macOS 13.0+, 5.0 MB) — Signed with <code>Developer ID Application: yunfeng jiang (3D65CJ24ZU)</code> &amp; Apple Notarized.</p>
+      <p><strong>Asset:</strong> <code>CourseTrim-1.0.0-arm64.dmg</code> (Apple Silicon <code>arm64</code>, macOS 13.0+, 5.2 MB) — Signed with <code>Developer ID Application: Duong thi luong Duong thi luong (9PLQY8KK36)</code> &amp; Apple Notarized.</p>
       <p><strong>SHA-256:</strong></p>
-      <code>891affa5a82025b5c4208f72dc64353dc9c96ec7b62903c97659c33695cc31d1</code>
+      <code>35495b188f5a70ec9ccb5dd9046674d2c7fab6fa8c168d5fa4b351a83f43351c</code>
       <p>
         <a href="https://github.com/jifeng9527/coursetrim/releases/tag/v1.0.0">GitHub Release v1.0.0 ↗</a> ·
         <a href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg.sha256">Download .sha256</a> ·
         <a href="./updates.json">updates.json</a>
       </p>
-      <p>Apple Notarization IDs — <code>.app</code>: <code>539fb27c-dcab-4c1b-bb2b-47ed68397d99</code> · <code>.dmg</code>: <code>dca56247-ddb6-4ef2-a3be-8a6c6787aa5c</code></p>
+      <p>Apple Notarization IDs — <code>.app</code>: <code>132d0561-4efb-4329-8892-c5140864a847</code> · <code>.dmg</code>: <code>6dfd968d-731c-440a-872c-89e839adedc3</code></p>
     </div>
 
     <h2>FAQ</h2>
     <details open><summary>Does CourseTrim upload my course videos to the cloud?</summary><p>No. QA audits, STFT denoising, loudness mastering, intro/outro stitching, and Whisper transcription all run locally on your Apple Silicon Mac. Whisper models are downloaded once directly from Hugging Face and stored in your local Application Support folder.</p></details>
-    <details><summary>Is the Mac app signed and notarized by Apple?</summary><p>Yes. CourseTrim v1.0.0 (build 101) is Developer ID signed, hardened-runtime enabled, Apple Notarized, and stapled for both the app bundle and DMG installer — Gatekeeper opens it directly without warnings.</p></details>
+    <details><summary>Is the Mac app signed and notarized by Apple?</summary><p>Yes. CourseTrim v1.0.0 (build 103) is Developer ID signed, hardened-runtime enabled, Apple Notarized, and stapled for both the app bundle and DMG installer — Gatekeeper opens it directly without warnings.</p></details>
     <details><summary>Which Whisper models and languages are supported?</summary><p>You can choose Auto-Detect, English, Chinese (中文), Spanish, French, German, Japanese, Korean, or Portuguese. Download Tiny English (75 MB) for fast English drafts, or Base/Small/Large v3 Turbo Multilingual models for non-English courses.</p></details>
     <details><summary>How should I interpret a browser checker warning?</summary><p>Review the flagged cue against the picture. A caption past the end may come from an earlier cut. Overlaps can be intentional when speakers talk together. The browser checker validates timing and filenames locally, without uploading your files.</p></details>
     <details><summary>Which files work in the browser checker?</summary><p>Select files from one module at a time, with unique names. Use the same stem for each video and its captions. Video duration depends on browser codec support. Use UTF-8 SRT or WebVTT with one cue per block.</p></details>
