@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Before uploading 50 lessons to Udemy or your LMS — check for hidden audio and video issues.
+
+2
+00:00:05.000 --> 00:00:10.000
+CourseTrim audits entire course folders offline on Apple Silicon: 720p/16:9, one-sided mics, VFR drift, noise floor, and black frames.
+
+3
+00:00:10.000 --> 00:00:16.000
+Fix one-sided mics automatically, apply STFT denoise and -16/-14 LUFS mastering, generate local Whisper captions, and stitch branded bumpers.
+
+4
+00:00:16.000 --> 00:00:22.000
+Every batch produces a printable HTML and Markdown Before→After QA report — with zero cloud uploads.
+
+5
+00:00:22.000 --> 00:00:26.000
+Try the free zero-upload browser SRT & WebVTT checker on any OS at roughtrim.com/coursetrim/#checker.
+
+6
+00:00:26.000 --> 00:00:30.000
+CourseTrim v1.0.0: 5.2 MB, Apple Notarized, unlimited free QA + 3 free exports. $149 one-time for up to 3 Macs.
