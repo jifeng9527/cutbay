@@ -3,12 +3,23 @@
 <title>Free Sermon Subtitle Trimmer & YouTube Chapter Maker | SermonTrim</title>
 <meta name="description" content="Trim full church service subtitles to a sermon-only SRT or VTT. Reset timestamps and draft YouTube chapters from Scripture references. Free, local, no signup.">
 <link rel="canonical" href="https://roughtrim.com/sermontrim/">
+<link rel="icon" type="image/png" href="icon.png">
 <meta property="og:title" content="Free Sermon Subtitle Trimmer &amp; YouTube Chapter Maker | SermonTrim">
 <meta property="og:description" content="Trim full church service SRT/VTT captions to a sermon-only track, reset timestamps to 00:00, and draft YouTube chapters from Bible references. Free, local, no signup.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://roughtrim.com/sermontrim/">
+<meta property="og:image" content="https://roughtrim.com/sermontrim/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SermonTrim — Free Sermon Subtitle Trimmer &amp; Mac Workstation">
+<meta name="twitter:description" content="Trim full church services into sermon video, podcast audio, Bible-corrected captions, YouTube chapters &amp; 9:16 social clips — 100% local on Mac.">
+<meta name="twitter:image" content="https://roughtrim.com/sermontrim/og-card.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"SermonTrim Free Sermon Subtitle Trimmer & Chapter Maker","url":"https://roughtrim.com/sermontrim/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"description":"Trim full church service subtitles to a sermon-only SRT or VTT track, reset timestamps, and draft YouTube chapters from Scripture references. Runs 100% locally in your browser with no signup.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SermonTrim","operatingSystem":"macOS 13.0+ (Apple Silicon)","softwareVersion":"1.0.2","applicationCategory":"MultimediaApplication","url":"https://roughtrim.com/sermontrim/#mac","downloadUrl":"https://github.com/jifeng9527/sermontrim/releases/download/v1.0.2/SermonTrim-1.0.2-arm64.dmg","description":"Offline Mac workstation that trims full church services into sermon video, broadcast-leveled podcast audio, Bible-corrected SRT/VTT captions, YouTube chapters, sermon notes, FCPXML timelines, and 1080x1920 9:16 social clips.","offers":{"@type":"Offer","price":"149","priceCurrency":"USD"}}
 </script>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1090px,92%);font:16px/1.5 system-ui,sans-serif;color:#193e35;background:#f8f7ef}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #c7d4c9}header b{font:bold 26px Georgia;letter-spacing:-1px}a{color:inherit;text-underline-offset:4px}main{padding:44px 0 24px}small,.note{font-size:14px}small{letter-spacing:.04em}h1,h2{font:normal clamp(39px,5vw,63px)/1.06 Georgia;letter-spacing:-.04em;margin:12px 0}h2{font-size:31px;margin:0 0 14px}p{margin:10px 0 19px;max-width:74ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}section{min-width:0;border:1px solid #c9d5c9;border-radius:18px;background:white;padding:clamp(17px,3vw,30px)}section+section{background:#123f35;color:#f9faef}label{display:block;font-weight:600;font-size:14px}button,.file{font:600 15px system-ui;background:#174d40;color:white;cursor:pointer;padding:12px 17px;border:none;border-radius:9px}button:hover,.file:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:default}button.alt{background:#e9f0e6;color:#183e35}section+section button{background:#d3f7a3;color:#15392d}input,textarea{width:100%;border:1px solid #b3c5b5;border-radius:8px;font:15px/1.5 ui-monospace,monospace;padding:10px;margin:5px 0 10px;color:#173a30;background:#f9fbf6}textarea{resize:vertical;display:block;height:140px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}#preview{background:#0b3028;color:#e3f6d1;border:0;height:111px}#chapters{height:125px}#notice,#quality{min-height:22px;font-size:14px;margin:7px 0 10px}details{padding:15px 0;border-top:1px solid #c7d4c9}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid #c7d4c9;margin-top:24px;font-size:14px}#file{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:3px solid #bd8722}#shareStatus{font-size:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding-top:20px}.line{gap:7px}header b{font-size:22px}}
@@ -37,13 +48,20 @@
 <details><summary>What happens to my files?</summary><p>Text processing runs locally. No captions are uploaded, and sharing copies just the tool link. Use UTF-8 SRT or WebVTT up to 5 MB. Output uses plain text and does not preserve positioning or styling. Check the first and last lines before publishing.</p></details>
 <section id="mac" class="beta" aria-labelledby="mac-title">
 <small>MAC APP · VERSION 1.0.2 · BUILD 103 · APPLE NOTARIZED</small>
-<h2 id="mac-title">Trim video and podcast audio on your Mac</h2>
+<h2 id="mac-title"><img src="icon.png" alt="SermonTrim icon" width="52" height="52" style="border-radius:12px;vertical-align:middle;margin-right:12px">Trim video and podcast audio on your Mac</h2>
 <p>For Apple Silicon Macs running macOS 13 or later. Review sermon boundaries, transcribe locally with a downloaded speech model and export video, audio, captions and vertical clips. Try two full exports free.</p>
+<ul style="margin:0 0 16px;padding-left:20px;max-width:74ch">
+<li>Worship vs. sermon boundary detection with ±1s fine trim</li>
+<li>Offline Whisper transcription + automatic Bible/Scripture reference correction &amp; inline editing</li>
+<li>One-click Sunday Pack: 16:9 video, broadcast-leveled podcast audio, SRT/VTT, YouTube chapters, sermon notes &amp; FCPXML</li>
+<li>True 1080×1920 9:16 captioned social clips for Reels, Shorts &amp; TikTok</li>
+</ul>
 <p>Signed with Developer ID and notarized by Apple for macOS Gatekeeper.</p>
 <div class="links"><a class="download" href="https://github.com/jifeng9527/sermontrim/releases/download/v1.0.2/SermonTrim-1.0.2-arm64.dmg">Download for Mac (Apple Silicon) · DMG</a><a href="https://github.com/jifeng9527/sermontrim/releases/download/v1.0.2/SermonTrim-1.0.2-arm64.dmg.sha256">SHA-256 file</a></div>
 <p class="note">Manual download &amp; in-app update check. <a href="updates.json">Release manifest (JSON)</a></p>
 <details><summary>Verify this download</summary><code>5135a547cb564333e4505dc10c25f619ed574475e6b01c7f0d554eba1aacb0ed</code></details>
 <h2>Church Pro</h2>
+<p>$149 one-time for up to 3 church Macs — 100% offline, no per-minute upload limits or monthly subscription.</p>
 <p>Try two full exports free on your Mac before purchasing. The browser tool remains free.</p>
 <p><a href="buy.html">Buy Church Pro · $149 one-time</a> · Up to three Macs. Taxes may apply. Internet access is required for activation.</p>
 </section>
