@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Trim Sermon Subtitles &amp; Add YouTube Chapters | SermonTrim Guide</title>
+<meta name="description" content="Step-by-step guide for church media teams: export full-service SRT/VTT captions, trim to sermon-only starting at 00:00, and generate YouTube chapters from Bible references.">
+<link rel="canonical" href="https://roughtrim.com/sermontrim/sermon-youtube-chapters.html">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:title" content="How to Trim Sermon Subtitles &amp; Add YouTube Chapters | SermonTrim Guide">
+<meta property="og:description" content="A practical 4-step Sunday workflow to retime full-service SRT/VTT captions to 00:00 and build Scripture-based YouTube chapters — free and local.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roughtrim.com/sermontrim/sermon-youtube-chapters.html">
+<meta property="og:image" content="https://roughtrim.com/sermontrim/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Trim Sermon Subtitles &amp; Add YouTube Chapters">
+<meta name="twitter:description" content="Free 4-step guide for church media volunteers: trim SRT/VTT captions and draft YouTube chapters from Bible references.">
+<meta name="twitter:image" content="https://roughtrim.com/sermontrim/og-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to Trim Full-Service Sermon Subtitles and Add YouTube Chapters","description":"Trim full church service SRT or WebVTT captions down to the sermon-only timeline starting at 00:00 and draft YouTube chapters from Bible references.","step":[{"@type":"HowToStep","name":"Export full-service captions","text":"Download the English .srt or .vtt subtitle file from your livestream or YouTube Studio."},{"@type":"HowToStep","name":"Trim captions and reset timestamps to 00:00","text":"Open the free local browser tool at roughtrim.com/sermontrim/, paste or load your subtitle file, enter the exact sermon start and end timestamps, and click Trim & reset timestamps."},{"@type":"HowToStep","name":"Review Scripture-based YouTube chapters","text":"Verify YouTube's chapter rules: first timestamp at 00:00, at least 3 chapters, and each chapter at least 10 seconds long. Edit titles and paste into your YouTube video description."},{"@type":"HowToStep","name":"Optional: Automate the full Sunday Pack on Mac","text":"Use SermonTrim v1.0.2 on Apple Silicon Macs to detect worship vs. sermon boundaries, transcribe offline with Bible reference correction, and export video, leveled podcast audio, captions, chapters, FCPXML, and 9:16 social clips together."}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why aren't my YouTube sermon chapters showing up?","acceptedAnswer":{"@type":"Answer","text":"YouTube requires the first chapter to start at 00:00, at least three chapters listed in ascending order, and each chapter to be at least 10 seconds long."}},{"@type":"Question","name":"Does trimming captions in the browser upload my church's file?","acceptedAnswer":{"@type":"Answer","text":"No. The SermonTrim browser tool processes UTF-8 SRT and WebVTT files locally in your browser with no signup and no server uploads."}},{"@type":"Question","name":"What if I cut pauses inside the sermon?","acceptedAnswer":{"@type":"Answer","text":"The browser trimmer resets timestamps for a single continuous cut. If you also remove pauses or announcements inside the sermon, use the SermonTrim Mac app so video, audio, and captions stay frame-accurate."}}]}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(980px,92%);font:16px/1.6 system-ui,sans-serif;color:#193e35;background:#f8f7ef}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid #c7d4c9}header b{font:bold 24px Georgia;letter-spacing:-.8px;display:inline-flex;align-items:center;gap:10px}header img{border-radius:8px}a{color:inherit;text-underline-offset:4px}main{padding:40px 0 24px}small{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#355c50;font-weight:600}h1{font:normal clamp(34px,4.8vw,54px)/1.08 Georgia;letter-spacing:-.03em;margin:12px 0 18px}h2{font:normal 26px/1.2 Georgia;margin:0 0 10px;letter-spacing:-.02em}p{margin:8px 0 14px;max-width:74ch}.step{background:#fff;border:1px solid #c9d5c9;border-radius:16px;padding:clamp(18px,3vw,26px);margin:18px 0}.step-num{display:inline-block;background:#d3f7a3;color:#123f35;font:700 13px/1 ui-monospace,monospace;padding:6px 10px;border-radius:6px;margin-bottom:10px}.dark{background:#123f35;color:#f8f7ef;border-color:#123f35}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}.btn{display:inline-block;padding:12px 18px;border-radius:9px;font-weight:600;text-decoration:none;background:#153e34;color:#fff}.btn:hover{filter:brightness(1.12)}.btn.alt{background:#e9f0e6;color:#183e35}.dark .btn{background:#d3f7a3;color:#123f35}code,pre{font-family:ui-monospace,monospace;font-size:14px}pre{background:#0b3028;color:#e3f6d1;padding:14px 16px;border-radius:10px;overflow-x:auto}details{padding:14px 0;border-top:1px solid #c7d4c9}summary{cursor:pointer;font-weight:600}.links-row{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;padding:16px 0;border-top:1px solid #c7d4c9}footer{border-top:1px solid #c7d4c9;border-bottom:0;margin-top:8px;font-size:14px}
+</style></head><body>
+<header><a href="./" style="text-decoration:none"><b><img src="icon.png" alt="SermonTrim icon" width="32" height="32">SermonTrim</b></a><nav style="display:flex;gap:16px;flex-wrap:wrap"><a href="./">Free browser tool</a><a href="./#mac">Mac app</a><a href="./buy.html">Pricing</a></nav></header>
+<main>
+<small>Sunday Media Guide · Free Workflow</small>
+<h1>How to trim sermon subtitles &amp; add YouTube chapters</h1>
+<p>When you cut the sermon out of a full Sunday livestream, your original <code>.srt</code> or <code>.vtt</code> file no longer matches the new video timeline. Follow this 4-step workflow to reset timestamps to <code>00:00</code> and turn Bible references into working YouTube chapters in under two minutes.</p>
+<div class="actions">
+<a class="btn" href="./">Open free subtitle trimmer</a>
+<a class="btn alt" href="./#mac">See SermonTrim Mac app (v1.0.2)</a>
+</div>
+
+<section class="step">
+<span class="step-num">STEP 1</span>
+<h2>Export your full-service captions</h2>
+<p>Download the English <code>.srt</code> or <code>.vtt</code> file from YouTube Studio (Subtitles → Options → Download), Vimeo, Restream, or your editing software. UTF-8 files up to 5 MB work directly in the browser trimmer.</p>
+</section>
+
+<section class="step">
+<span class="step-num">STEP 2</span>
+<h2>Trim the sermon range &amp; reset timestamps to 00:00</h2>
+<p>Open the <a href="./">SermonTrim free browser tool</a>, load your subtitle file, and enter the exact <strong>Start in service</strong> and <strong>End in service</strong> times you used for your sermon-only video cut (for example, <code>00:24:00</code> to <code>00:58:30</code>).</p>
+<p>Click <strong>Trim &amp; reset timestamps</strong>. A caption that originally appeared at <code>00:24:10</code> now shifts cleanly to <code>00:00:10</code>. Download the retimed <code>.srt</code> or <code>.vtt</code> file — nothing is uploaded to a server.</p>
+</section>
+
+<section class="step">
+<span class="step-num">STEP 3</span>
+<h2>Review Scripture-based YouTube chapters</h2>
+<p>The tool automatically scans your trimmed cues for English Bible references (such as <code>Luke 2:41</code> or <code>Romans chapter 8 verse 28</code>) and builds a draft chapter list. Before pasting into your YouTube description, verify YouTube's three required rules:</p>
+<pre>00:00 Opening
+01:12 Luke 2:41 — Scripture Reading
+09:45 Romans 8:28 — Main Point
+24:30 Closing Prayer</pre>
+<ul>
+<li>Start the first chapter at <strong><code>00:00</code></strong></li>
+<li>Include at least <strong>3 chapters</strong> in ascending order</li>
+<li>Keep every chapter at least <strong>10 seconds</strong> long</li>
+</ul>
+</section>
+
+<section class="step dark">
+<span class="step-num">STEP 4 · OPTIONAL</span>
+<h2>Automate the entire Sunday Pack on Mac</h2>
+<p>If your church also edits the video, normalizes podcast audio, fixes Bible typos in transcripts, imports into Final Cut Pro (<code>FCPXML</code>), and cuts 1080×1920 9:16 social clips, <strong>SermonTrim v1.0.2</strong> does all of it offline on Apple Silicon Macs (Apple-notarized, 2 free full exports, $149 one-time for up to 3 Macs).</p>
+<div class="actions">
+<a class="btn" href="https://github.com/jifeng9527/sermontrim/releases/download/v1.0.2/SermonTrim-1.0.2-arm64.dmg">Download DMG · macOS 13+ (Apple Silicon)</a>
+<a class="btn alt" href="./sermonshots-alternative.html" style="background:transparent;color:#f8f7ef;border:1px solid #d3f7a3">Compare vs SermonShots</a>
+</div>
+</section>
+
+<section style="margin:26px 0">
+<h2>Common questions</h2>
+<details open><summary>Why aren't my YouTube sermon chapters showing up?</summary><p>YouTube requires the first chapter to start at <code>00:00</code>, at least three chapters listed in ascending order, and each chapter to be at least 10 seconds long. Double-check for accidental typos in timestamps or missing spaces after the time.</p></details>
+<details><summary>Does trimming captions in the browser upload my church's file?</summary><p>No. Everything runs locally inside your browser tab with no signup and no server uploads.</p></details>
+<details><summary>What if I cut pauses or announcements inside the sermon?</summary><p>The browser trimmer works for a single continuous cut. If you also remove pauses or announcements inside the message, use the SermonTrim Mac app so video, podcast audio, captions, and chapters stay aligned.</p></details>
+</section>
+
+<nav class="links-row" aria-label="Related guides">
+<a href="./">Free subtitle trimmer &amp; chapter maker</a>
+<a href="./sermonshots-alternative.html">SermonTrim vs SermonShots</a>
+<a href="./pulpit-ai-alternative.html">SermonTrim vs Pulpit AI</a>
+</nav>
+</main>
+<footer><span>SermonTrim by <a href="https://roughtrim.com/">RoughTrim</a></span><a href="mailto:bilibili4569012@gmail.com?subject=SermonTrim%20question">Contact support</a></footer>
+</body></html>
