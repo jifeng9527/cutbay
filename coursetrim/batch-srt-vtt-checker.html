@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Batch SRT & WebVTT Checker for Online Courses (No Upload) | CourseTrim</title>
+<meta name="description" content="Check an entire course module's SRT and WebVTT captions locally in your browser. Catch missing files, overlapping cues, and timestamps past video end with zero uploads.">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="canonical" href="https://roughtrim.com/coursetrim/batch-srt-vtt-checker.html">
+<meta property="og:title" content="Free Batch SRT & WebVTT Checker (Zero Uploads) | CourseTrim">
+<meta property="og:description" content="Validate course caption timing, overlaps, and filename pairing locally in your browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roughtrim.com/coursetrim/batch-srt-vtt-checker.html">
+<meta property="og:image" content="https://roughtrim.com/coursetrim/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Batch SRT & WebVTT Checker (Zero Uploads) | CourseTrim">
+<meta name="twitter:description" content="Validate course caption timing, overlaps, and filename pairing locally in your browser.">
+<meta name="twitter:image" content="https://roughtrim.com/coursetrim/preview.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Batch-Check SRT and WebVTT Captions for a Course Without Uploading Files", "description": "Validate filename pairing, overlapping cues, and timestamps past video duration locally in your browser.", "step": [{"@type": "HowToStep", "name": "Group one module with matching filenames", "text": "Keep each lesson video and caption file using the same stem, such as Lesson 01.mp4 and Lesson 01.srt."}, {"@type": "HowToStep", "name": "Drop files into the zero-upload browser checker", "text": "Open roughtrim.com/coursetrim/#checker and drop your MP4 and SRT/VTT files. All parsing stays local in your browser."}, {"@type": "HowToStep", "name": "Fix missing pairs, overlaps, and overrun cues", "text": "Review flagged timestamps against the video timeline—especially after trimming silence or prepending an intro bumper."}, {"@type": "HowToStep", "name": "Generate or re-time captions offline for big courses", "text": "Use CourseTrim on Apple Silicon Mac to run local Metal-accelerated Whisper and shift SRT/VTT timestamps automatically when stitching intros/outros."}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the batch SRT/VTT checker upload my course videos?", "acceptedAnswer": {"@type": "Answer", "text": "No. The browser checker runs 100% locally in your web browser with zero server uploads and no signup."}}, {"@type": "Question", "name": "What happens to SRT/VTT timestamps when I add an intro bumper?", "acceptedAnswer": {"@type": "Answer", "text": "Every cue shifts out of sync by the exact duration of your intro clip. CourseTrim for Mac offsets both SRT and WebVTT timestamps automatically while stitching bumpers."}}, {"@type": "Question", "name": "Why do WebVTT files sometimes fail strict LMS validators?", "acceptedAnswer": {"@type": "Answer", "text": "Unescaped &, <, or > characters, malformed timestamps, or missing WEBVTT headers can break LMS parsers. CourseTrim exports properly escaped WCAG-friendly WebVTT files."}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f6f2;color:#122f30;font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:960px;padding:0 24px 56px;margin:auto}
+a{color:#006452;text-underline-offset:4px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #cfdad4}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#122f30;font-weight:750;font-size:20px;letter-spacing:-.6px}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 2px 6px rgba(18,47,48,.14)}
+.nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14.5px;font-weight:550}
+.nav-links a{text-decoration:none;color:#274747}
+.nav-links a:hover{color:#006452}
+.nav-cta{background:#123b3a;color:#c0f4aa!important;padding:8px 14px;border-radius:8px}
+.hero{padding:42px 0 26px}
+.k{display:inline-block;font-size:12px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:#00735f;background:#d7f6eb;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.035em;margin:0 0 14px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.025em;margin:28px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:8px 0 14px;max-width:74ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;font-weight:650;font-size:15px;text-decoration:none}
+.btn-primary{background:#123b3a;color:#c0f4aa}
+.btn-primary:hover{background:#0b2d2c}
+.btn-secondary{background:#e4ede9;color:#123b3a}
+.btn-secondary:hover{background:#d4e2dc}
+.card{background:#fff;border:1px solid #cfdad4;border-radius:16px;padding:22px 24px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid #cfdad4;border-radius:14px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid #e3ebe7;text-align:left;vertical-align:top}
+th{background:#eef4f1;color:#122f30;font-weight:700}
+tr:last-child td{border-bottom:0}
+.meta{font-size:13.5px;color:#466161;margin-top:6px}
+.num{display:inline-block;background:#d7f6eb;color:#006452;font:700 12px/1 ui-monospace,monospace;padding:5px 9px;border-radius:6px;margin-bottom:8px}
+code{font-family:ui-monospace,monospace;font-size:13.5px;background:#e8efec;padding:1px 5px;border-radius:4px}
+details{padding:14px 0;border-top:1px solid #cfdad4}
+summary{cursor:pointer;font-weight:650}
+.links-row{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;margin-top:24px;border-top:1px solid #cfdad4;font-size:14.5px}
+footer{border-top:1px solid #cfdad4;padding:22px 0 8px;margin-top:12px;font-size:14px;color:#466161}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a class="brand" href="./"><img src="./icon.png" alt="CourseTrim icon">CourseTrim</a>
+    <div class="nav-links">
+      <a href="./">Overview</a>
+      <a href="./#checker">Free Web Checker</a>
+      <a href="./buy.html">Pro ($149)</a>
+      <a class="nav-cta" href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg">Download Mac App</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <span class="k">Free Local Workflow · No Signup · Zero Cloud Uploads</span>
+    <h1>Batch SRT &amp; WebVTT caption checker for online courses</h1>
+    <p>Validating 40 caption files by hand is error-prone. Use our free zero-upload browser tool to catch missing pairs, overlapping cues, and subtitles that run past the end of your lesson — on Mac, Windows, or Linux.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="./#checker">Open Free Browser Checker ↓</a>
+      <a class="btn btn-secondary" href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg">Get Mac App (Offline Whisper)</a>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <span class="num">CHECK 01</span>
+      <h3>Missing caption pairs</h3>
+      <p>Spots any video file lacking a matching <code>.srt</code> or <code>.vtt</code> (or orphaned caption files after a rename) using exact filename stems.</p>
+    </div>
+    <div class="card">
+      <span class="num">CHECK 02</span>
+      <h3>Overlapping timestamps</h3>
+      <p>Flags consecutive cues where cue <em>N</em> ends after cue <em>N+1</em> starts, which can flicker or drop lines in Udemy, Kajabi, and Canvas players.</p>
+    </div>
+    <div class="card">
+      <span class="num">CHECK 03</span>
+      <h3>Cues past video end</h3>
+      <p>Catches stale captions exported from an earlier cut that extend beyond the trimmed MP4 duration.</p>
+    </div>
+  </div>
+
+  <h2>How to run a batch check in 60 seconds</h2>
+  <div class="card">
+    <ol style="margin:0;padding-left:20px">
+      <li>Place one module's videos and captions in a folder using matching names (e.g., <code>01_Welcome.mp4</code> and <code>01_Welcome.srt</code>).</li>
+      <li>Open the <a href="./#checker">CourseTrim free browser SRT/VTT checker</a> and drop the files together (or click <em>Try 3 sample lessons</em> first).</li>
+      <li>Review flagged warnings: missing pairs, overlapping cues, and timestamps past the video's encoded duration.</li>
+      <li>Re-export or offset captions if you trimmed pauses or prepended a branded intro bumper.</li>
+    </ol>
+  </div>
+
+  <h2>Need to generate captions &amp; auto-shift intros offline?</h2>
+  <p>CourseTrim for Apple Silicon Mac bundles a static Metal-accelerated <code>whisper-cli</code> binary. It runs locally across English, Chinese, Spanish, French, German, Japanese, Korean, and Portuguese — exporting re-timed <code>.srt</code>, escaped WCAG <code>.vtt</code>, CJK-aware <code>.txt</code>, and optional burned-in subtitles. When you stitch an intro bumper, every timestamp offsets automatically.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg">Download CourseTrim v1.0.0 (5.2 MB)</a>
+    <a class="btn btn-secondary" href="./buy.html">Buy Pro · $149 one-time</a>
+  </div>
+
+  <h2>FAQ</h2>
+  <details open><summary>Does the browser checker upload my course videos?</summary><p>No. Everything parses locally inside your browser tab with no account and no server upload.</p></details>
+  <details><summary>Why did my captions drift after adding a 5-second intro bumper?</summary><p>Adding an intro shifts every spoken word forward by the bumper's duration. CourseTrim for Mac automatically offsets both SRT and WebVTT timestamps when stitching intros and outros.</p></details>
+  <details><summary>Why do WebVTT files sometimes fail LMS validators?</summary><p>Unescaped <code>&amp;</code>, <code>&lt;</code>, or <code>&gt;</code> characters or non-standard timing lines break strict parsers. CourseTrim escapes WebVTT entities automatically during export.</p></details>
+  <div class="links-row">
+    <a href="./">CourseTrim Home</a>
+    <a href="./#checker">Free Browser SRT/VTT Checker</a>
+    <a href="./udemy-video-audio-requirements-checker.html">Udemy &amp; LMS QA Checklist</a>
+    <a href="./batch-srt-vtt-checker.html">Batch SRT/VTT Checker Guide</a>
+    <a href="./descript-alternative-for-courses.html">Offline Descript Alternative</a>
+    <a href="./buy.html">Buy Pro ($149)</a>
+  </div>
+  <footer>
+    CourseTrim v1.0.0 (build 103) · 5.2 MB Apple Silicon DMG · Developer ID signed &amp; Apple Notarized ·
+    <a href="/">RoughTrim</a> ·
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a> ·
+    <a href="/refund.html">Refunds</a>
+  </footer>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4226cb3e0b894433aea77c96bf869ead"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

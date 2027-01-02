@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Udemy & LMS Video/Audio Requirements Checklist + Free Mac QA Checker | CourseTrim</title>
+<meta name="description" content="Practical pre-upload QA checklist for Udemy, Teachable, and corporate LMS courses: 720p/16:9, one-sided mics, LUFS loudness, VFR drift, noise floor, and WCAG captions.">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="canonical" href="https://roughtrim.com/coursetrim/udemy-video-audio-requirements-checker.html">
+<meta property="og:title" content="Udemy & LMS Video/Audio Requirements Checklist | CourseTrim">
+<meta property="og:description" content="Catch sub-720p exports, one-sided mics, VFR drift, and caption errors before uploading your course.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roughtrim.com/coursetrim/udemy-video-audio-requirements-checker.html">
+<meta property="og:image" content="https://roughtrim.com/coursetrim/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Udemy & LMS Video/Audio Requirements Checklist | CourseTrim">
+<meta name="twitter:description" content="Catch sub-720p exports, one-sided mics, VFR drift, and caption errors before uploading your course.">
+<meta name="twitter:image" content="https://roughtrim.com/coursetrim/preview.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to QA-Check Course Videos Against Udemy and LMS Requirements Offline", "description": "Verify resolution, aspect ratio, stereo balance, loudness, noise floor, VFR drift, black frames, and captions across an entire course folder locally on Mac.", "step": [{"@type": "HowToStep", "name": "Check resolution and 16:9 aspect ratio", "text": "Ensure every lecture meets 720p minimum height (1080p recommended) and avoids unintended ultrawide or non-16:9 crops that shrink code or slides."}, {"@type": "HowToStep", "name": "Scan for one-sided stereo microphones", "text": "Inspect active speech frames past leading silence to catch Left-only or Right-only tracks and convert them to balanced Dual-Mono before publishing."}, {"@type": "HowToStep", "name": "Normalize loudness and clean room noise", "text": "Target consistent -16 LUFS (LMS/web) or -14 LUFS (YouTube-style playback), reduce background hiss with STFT denoising, and eliminate peak clipping."}, {"@type": "HowToStep", "name": "Flag VFR drift, dead air, and black frames", "text": "Check screen recordings for variable frame rate (VFR), long unintended silences, and dead black frames before upload."}, {"@type": "HowToStep", "name": "Verify paired SRT or WCAG WebVTT captions", "text": "Use the free zero-upload browser checker at roughtrim.com/coursetrim/#checker to catch missing subtitle files, overlaps, and cues past video end."}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Udemy reject courses for one-sided audio?", "acceptedAnswer": {"@type": "Answer", "text": "Recording an XLR or USB interface mono input onto a stereo track often writes audio only to the Left or Right channel. Learners on headphones hear sound in one ear only, which fails Udemy audio quality review."}}, {"@type": "Question", "name": "What loudness target should online course videos use?", "acceptedAnswer": {"@type": "Answer", "text": "Most course creators normalize spoken lectures to -16 LUFS for LMS and web players (or -14 LUFS if cross-publishing to YouTube) so learners do not need to adjust volume between lessons."}}, {"@type": "Question", "name": "Is the CourseTrim QA audit free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. CourseTrim for Mac offers unlimited free offline batch QA audits with printable HTML and Markdown reports, plus 3 free lesson exports. CourseTrim Pro is $149 one-time for up to 3 Macs."}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f6f2;color:#122f30;font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:960px;padding:0 24px 56px;margin:auto}
+a{color:#006452;text-underline-offset:4px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #cfdad4}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#122f30;font-weight:750;font-size:20px;letter-spacing:-.6px}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 2px 6px rgba(18,47,48,.14)}
+.nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14.5px;font-weight:550}
+.nav-links a{text-decoration:none;color:#274747}
+.nav-links a:hover{color:#006452}
+.nav-cta{background:#123b3a;color:#c0f4aa!important;padding:8px 14px;border-radius:8px}
+.hero{padding:42px 0 26px}
+.k{display:inline-block;font-size:12px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:#00735f;background:#d7f6eb;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.035em;margin:0 0 14px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.025em;margin:28px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:8px 0 14px;max-width:74ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;font-weight:650;font-size:15px;text-decoration:none}
+.btn-primary{background:#123b3a;color:#c0f4aa}
+.btn-primary:hover{background:#0b2d2c}
+.btn-secondary{background:#e4ede9;color:#123b3a}
+.btn-secondary:hover{background:#d4e2dc}
+.card{background:#fff;border:1px solid #cfdad4;border-radius:16px;padding:22px 24px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid #cfdad4;border-radius:14px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid #e3ebe7;text-align:left;vertical-align:top}
+th{background:#eef4f1;color:#122f30;font-weight:700}
+tr:last-child td{border-bottom:0}
+.meta{font-size:13.5px;color:#466161;margin-top:6px}
+.num{display:inline-block;background:#d7f6eb;color:#006452;font:700 12px/1 ui-monospace,monospace;padding:5px 9px;border-radius:6px;margin-bottom:8px}
+code{font-family:ui-monospace,monospace;font-size:13.5px;background:#e8efec;padding:1px 5px;border-radius:4px}
+details{padding:14px 0;border-top:1px solid #cfdad4}
+summary{cursor:pointer;font-weight:650}
+.links-row{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;margin-top:24px;border-top:1px solid #cfdad4;font-size:14.5px}
+footer{border-top:1px solid #cfdad4;padding:22px 0 8px;margin-top:12px;font-size:14px;color:#466161}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a class="brand" href="./"><img src="./icon.png" alt="CourseTrim icon">CourseTrim</a>
+    <div class="nav-links">
+      <a href="./">Overview</a>
+      <a href="./#checker">Free Web Checker</a>
+      <a href="./buy.html">Pro ($149)</a>
+      <a class="nav-cta" href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg">Download Mac App</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <span class="k">Pre-Upload QA Guide · Udemy, Teachable &amp; Corporate LMS</span>
+    <h1>Udemy &amp; LMS video/audio requirements checklist</h1>
+    <p>Shipping 30 to 100 lessons and finding a single left-only mic, a quiet screen-capture take, or a subtitle timing slip after upload wastes hours. Run this practical checklist — or let CourseTrim audit your whole course folder offline on Apple Silicon in seconds.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg">Download Free Mac QA Checker</a>
+      <a class="btn btn-secondary" href="./#checker">Open Free Browser SRT/VTT Checker</a>
+    </div>
+    <p class="meta">5.2 MB DMG · Apple Silicon (macOS 13+) · Apple Notarized (build 103) · Unlimited free QA audits</p>
+  </section>
+
+  <div class="card">
+    <span class="num">01 · VIDEO</span>
+    <h2>Resolution &amp; aspect ratio (720p+ &amp; 16:9)</h2>
+    <p>Udemy requires HD video (minimum <strong>720p</strong>, 1080p recommended) in a standard <strong>16:9</strong> frame. Watch out for ultrawide screen captures: a <code>2560×1080</code> export passes pixel width checks yet letterboxes badly on LMS players and shrinks code or UI text.</p>
+  </div>
+
+  <div class="card">
+    <span class="num">02 · STEREO BALANCE</span>
+    <h2>Catch one-sided Left-only or Right-only mics</h2>
+    <p>When a condenser or wireless mic feeds channel 1 of a stereo recorder, the exported lesson plays only in the left ear. Always check <strong>active speech frames past leading silence</strong> — and convert faulty clips to balanced Dual-Mono stereo before uploading.</p>
+  </div>
+
+  <div class="card">
+    <span class="num">03 · LOUDNESS &amp; NOISE</span>
+    <h2>Consistent LUFS, low noise floor, zero clipping</h2>
+    <p>Courses recorded across multiple days often swing by 6–10 dB between modules. Normalize spoken lessons to a consistent target (<code>-16 LUFS</code> for LMS/web or <code>-14 LUFS</code>), remove steady fan/AC hum via STFT denoising, and inspect peaks so loud words never clip.</p>
+  </div>
+
+  <div class="card">
+    <span class="num">04 · TIMING &amp; FRAMES</span>
+    <h2>VFR drift risk, dead air &amp; black frames</h2>
+    <p>Screen recorders frequently save variable frame rate (VFR) MP4s, which can cause gradual audio/caption drift inside browsers and LMS transcoders. Also scan for stray black frames left between timeline cuts and long silences that make lessons feel stalled.</p>
+  </div>
+
+  <div class="card">
+    <span class="num">05 · CAPTIONS (LMS / ADA)</span>
+    <h2>Matched SRT / WCAG WebVTT files</h2>
+    <p>Check every video has a matching subtitle file with the exact same stem (<code>Lesson 01.mp4</code> + <code>Lesson 01.srt</code>), no overlapping cue timestamps, no cues extending past the video end, and properly escaped WebVTT characters (<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>).</p>
+    <p><a href="./#checker">Check a module's SRT/VTT files free in your browser (zero uploads) →</a></p>
+  </div>
+
+  <section class="card" style="background:#123b3a;color:#f4f6f2;border-color:#123b3a">
+    <h2 style="color:#c0f4aa;margin-top:0">Automate the whole checklist offline on Mac</h2>
+    <p>CourseTrim audits entire multi-module folders locally with zero cloud uploads, generates printable HTML &amp; Markdown Before→After reports, and repairs one-sided mics, noise floor, loudness, captions, and branded intro/outro bumpers in one batch.</p>
+    <div class="actions">
+      <a class="btn" style="background:#c0f4aa;color:#123b3a" href="https://github.com/jifeng9527/coursetrim/releases/download/v1.0.0/CourseTrim-1.0.0-arm64.dmg">Download Free DMG (5.2 MB)</a>
+      <a class="btn" style="background:#1f5250;color:#f4f6f2" href="./buy.html">CourseTrim Pro · $149 one-time</a>
+    </div>
+  </section>
+
+  <h2>FAQ</h2>
+  <details open><summary>Why does Udemy reject courses for one-sided audio?</summary><p>Recording a mono interface input onto a stereo track often leaves one channel silent. Learners wearing headphones only hear one ear, which fails Udemy audio review. CourseTrim detects this automatically and converts it to balanced Dual-Mono during mastering.</p></details>
+  <details><summary>What loudness target should online course videos use?</summary><p>Most studios normalize spoken lectures to -16 LUFS for LMS/web delivery (or -14 LUFS if also publishing to YouTube) so volume stays consistent across recording days.</p></details>
+  <details><summary>Is the CourseTrim QA audit really free?</summary><p>Yes. Unlimited offline batch QA audits and printable HTML/Markdown reports are free with no account required, plus 3 free lesson exports. Pro ($149 one-time for up to 3 Macs) unlocks unlimited exports.</p></details>
+  <div class="links-row">
+    <a href="./">CourseTrim Home</a>
+    <a href="./#checker">Free Browser SRT/VTT Checker</a>
+    <a href="./udemy-video-audio-requirements-checker.html">Udemy &amp; LMS QA Checklist</a>
+    <a href="./batch-srt-vtt-checker.html">Batch SRT/VTT Checker Guide</a>
+    <a href="./descript-alternative-for-courses.html">Offline Descript Alternative</a>
+    <a href="./buy.html">Buy Pro ($149)</a>
+  </div>
+  <footer>
+    CourseTrim v1.0.0 (build 103) · 5.2 MB Apple Silicon DMG · Developer ID signed &amp; Apple Notarized ·
+    <a href="/">RoughTrim</a> ·
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a> ·
+    <a href="/refund.html">Refunds</a>
+  </footer>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4226cb3e0b894433aea77c96bf869ead"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
