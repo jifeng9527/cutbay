@@ -108,7 +108,21 @@
   }
 
   function stripTags(text) {
-    return String(text || '').replace(/<[^>]*>/g, '');
+    return String(text || '')
+      .replace(/<\/?(?:c(?:\.[^>\s]+)?|i|b|u|v(?:\s+[^>]*)?|lang(?:\s+[^>]*)?|ruby|rt|font(?:\s+[^>]*)?|\d{2}:\d{2}(?::\d{2})?\.\d{3})\s*\/?>/gi, '')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/gi, '&');
+  }
+
+  function sanitizeFilenameStem(filename) {
+    return String(filename || '')
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^\p{L}\p{M}\p{N}_-]+/gu, '-')
+      .replace(/^-+|-+$/g, '') || 'sermon';
   }
 
   function parseSubtitles(text) {
@@ -126,7 +140,7 @@
     for (const block of blocks) {
       const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
       if (!lines.length) continue;
-      if (/^(?:WEBVTT|NOTE|STYLE|REGION)(?:\s|$)/.test(lines[0]) && !block.includes('-->')) {
+      if (/^(?:WEBVTT|NOTE|STYLE|REGION)(?:\s|$)/.test(lines[0])) {
         continue;
       }
       const timeIdx = lines.findIndex(l => l.includes('-->'));
@@ -184,48 +198,55 @@
     return 'WEBVTT\n\n' + body + (cues.length ? '\n' : '');
   }
 
+  const MAX_BRIDGE_GAP_MS = 3000;
+
+  function extractRefsFromText(rawText) {
+    const normalized = normalizeScripture(String(rawText || '').replace(/\n/g, ' '));
+    SCRIPTURE_REF_RX.lastIndex = 0;
+    const refs = [];
+    let m;
+    while ((m = SCRIPTURE_REF_RX.exec(normalized)) !== null) {
+      refs.push(`${canonicalBook(m[1])} ${m[2]}`);
+    }
+    return refs;
+  }
+
   function extractScriptureHits(retimedCues) {
     const hits = [];
     const seen = new Set();
+    const suppressedByCue = new Map();
 
-    function scan(rawText, timestampMs) {
-      const normalized = normalizeScripture(rawText.replace(/\n/g, ' '));
-      SCRIPTURE_REF_RX.lastIndex = 0;
-      let m;
-      while ((m = SCRIPTURE_REF_RX.exec(normalized)) !== null) {
-        const ref = `${canonicalBook(m[1])} ${m[2]}`;
-        const key = ref.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          hits.push({ reference: ref, startMs: timestampMs });
-        }
+    function recordHit(ref, timestampMs) {
+      const key = ref.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        hits.push({ reference: ref, startMs: timestampMs });
       }
     }
 
     for (let i = 0; i < retimedCues.length; i++) {
-      scan(retimedCues[i].text, retimedCues[i].startMs);
+      const suppressed = suppressedByCue.get(i);
+      const curRefs = extractRefsFromText(retimedCues[i].text);
+      for (const ref of curRefs) {
+        if (suppressed && suppressed.has(ref.toLowerCase())) continue;
+        recordHit(ref, retimedCues[i].startMs);
+      }
+
       if (i + 1 < retimedCues.length) {
-        const pairText = `${retimedCues[i].text} ${retimedCues[i + 1].text}`;
-        const prevCount = hits.length;
-        scan(pairText, retimedCues[i].startMs);
-        // Only keep cross-cue hits if they actually span cue i and i+1 (cue i+1 alone will be scanned next).
-        if (hits.length > prevCount) {
-          const singleNext = normalizeScripture(retimedCues[i + 1].text.replace(/\n/g, ' '));
-          for (let j = hits.length - 1; j >= prevCount; j--) {
-            SCRIPTURE_REF_RX.lastIndex = 0;
-            const targetKey = hits[j].reference.toLowerCase();
-            let foundInNext = false;
-            let nm;
-            while ((nm = SCRIPTURE_REF_RX.exec(singleNext)) !== null) {
-              if (`${canonicalBook(nm[1])} ${nm[2]}`.toLowerCase() === targetKey) {
-                foundInNext = true;
-                break;
-              }
-            }
-            if (foundInNext) {
-              seen.delete(targetKey);
-              hits.splice(j, 1);
-            }
+        const gap = retimedCues[i + 1].startMs - retimedCues[i].endMs;
+        if (gap > MAX_BRIDGE_GAP_MS) continue;
+        const leftSet = new Set(curRefs.map(r => r.toLowerCase()));
+        const rightRefs = extractRefsFromText(retimedCues[i + 1].text);
+        const rightSet = new Set(rightRefs.map(r => r.toLowerCase()));
+        const pairRefs = extractRefsFromText(`${retimedCues[i].text} ${retimedCues[i + 1].text}`);
+        for (const ref of pairRefs) {
+          const key = ref.toLowerCase();
+          if (leftSet.has(key) || rightSet.has(key)) continue;
+          recordHit(ref, retimedCues[i].startMs);
+          if (/^[1-3]\s+/.test(ref)) {
+            const unprefixed = ref.replace(/^[1-3]\s+/, '').toLowerCase();
+            if (!suppressedByCue.has(i + 1)) suppressedByCue.set(i + 1, new Set());
+            suppressedByCue.get(i + 1).add(unprefixed);
           }
         }
       }
@@ -321,6 +342,7 @@
     extractScriptureHits,
     extractChapters,
     validateChapters,
+    sanitizeFilenameStem,
     SAMPLE_SRT
   };
 
@@ -341,6 +363,26 @@
     $('copy').disabled = !enabled;
   }
 
+  function clearOutputs(noticeText) {
+    lastSRT = '';
+    lastVTT = '';
+    setOutputsEnabled(false);
+    $('preview').value = '';
+    $('chapters').value = '';
+    $('count').textContent = '0 cues';
+    $('quality').textContent = '';
+    if (noticeText !== undefined) $('notice').textContent = noticeText;
+  }
+
+  function invalidateOutputs() {
+    if (lastSRT || lastVTT) {
+      lastSRT = '';
+      lastVTT = '';
+      setOutputsEnabled(false);
+      $('notice').textContent = 'Input changed. Click Trim & reset timestamps to refresh downloads.';
+    }
+  }
+
   function updateQuality() {
     const val = validateChapters($('chapters').value);
     $('quality').textContent = val.message;
@@ -349,15 +391,12 @@
   function runTrim() {
     const raw = $('raw').value;
     if (!raw.trim()) {
-      $('notice').textContent = 'Paste captions or open an SRT / VTT file first.';
+      clearOutputs('Paste captions or open an SRT / VTT file first.');
       return;
     }
     const parsed = parseSubtitles(raw);
     if (!parsed.cues.length) {
-      $('notice').textContent = 'No valid SRT or WebVTT cues found.';
-      setOutputsEnabled(false);
-      $('preview').value = '';
-      $('count').textContent = '0 cues';
+      clearOutputs('No valid SRT or WebVTT cues found.');
       return;
     }
 
@@ -367,20 +406,17 @@
     const endMs = endRaw ? parseTimestamp(endRaw) : lastEndMs;
 
     if (!Number.isFinite(startMs) || startMs < 0) {
-      $('notice').textContent = 'Enter a valid start time (hh:mm:ss or mm:ss).';
+      clearOutputs('Enter a valid start time (hh:mm:ss or mm:ss).');
       return;
     }
     if (!Number.isFinite(endMs) || endMs <= startMs) {
-      $('notice').textContent = 'End time must be after the start time.';
+      clearOutputs('End time must be after the start time.');
       return;
     }
 
     const retimed = trimCues(parsed.cues, startMs, endMs);
     if (!retimed.length) {
-      $('notice').textContent = 'No captions fall inside that start/end range.';
-      setOutputsEnabled(false);
-      $('preview').value = '';
-      $('count').textContent = '0 cues';
+      clearOutputs('No captions fall inside that start/end range.');
       return;
     }
 
@@ -421,10 +457,18 @@
     }
     try {
       const text = await file.text();
-      sourceStem = file.name.replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '') || 'sermon';
+      sourceStem = sanitizeFilenameStem(file.name);
       $('raw').value = text;
-      $('source').textContent = `Loaded ${file.name} locally (never uploaded).`;
-      $('notice').textContent = '';
+      $('start').value = '00:00:00';
+      $('end').value = '';
+      clearOutputs('');
+      const parsed = parseSubtitles(text);
+      if (parsed.cues.length) {
+        const dur = formatChapterTime(parsed.cues[parsed.cues.length - 1].endMs);
+        $('source').textContent = `Loaded ${file.name} locally (${parsed.cues.length} cues · ${dur}, never uploaded). Click Trim to generate outputs.`;
+      } else {
+        $('source').textContent = `Loaded ${file.name} locally (no valid cues detected, never uploaded).`;
+      }
     } catch {
       $('notice').textContent = 'Could not read that file as UTF-8 text.';
     }
@@ -455,6 +499,9 @@
     runTrim();
   });
 
+  $('raw').addEventListener('input', invalidateOutputs);
+  $('start').addEventListener('input', invalidateOutputs);
+  $('end').addEventListener('input', invalidateOutputs);
   $('trim').addEventListener('click', runTrim);
   $('chapters').addEventListener('input', updateQuality);
   $('srt').addEventListener('click', () => downloadFile(lastSRT, `${sourceStem}-sermon.srt`, 'application/x-subrip;charset=utf-8'));

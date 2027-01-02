@@ -1,8 +1,8 @@
 {
-  "version": "0.0.0",
-  "build": "0",
-  "channel": "stable",
-  "available": false,
-  "downloadURL": "https://roughtrim.com/sermontrim/",
-  "releaseNotes": "No stable update is available. Continue using your installed version."
+  "version": "1.0.2",
+  "build": "103",
+  "downloadURL": "https://github.com/jifeng9527/sermontrim/releases/download/v1.0.2/SermonTrim-1.0.2-arm64.dmg",
+  "sha256": "5135a547cb564333e4505dc10c25f619ed574475e6b01c7f0d554eba1aacb0ed",
+  "releaseNotes": "SermonTrim v1.0.2: Church Sunday sermon Mac workstation. Auto-detects worship vs sermon boundaries, STFT denoise & broadcast loudness leveling, offline Whisper with Bible/Scripture reference correction, SRT/WebVTT/YouTube chapters & sermon notes, FCPXML timeline, and true 1080x1920 9:16 captioned social clips.",
+  "publishedAt": "2027-01-02T13:31:01Z"
 }
